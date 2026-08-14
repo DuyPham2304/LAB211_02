@@ -117,6 +117,6 @@ public class CD implements Serializable{
 
     @Override
     public String toString() {
-        return String.format("| %-5s | %-20s | %-15s | %-6s | %-10.2f | %-15d |", id, title, collectionName, type, unitPrice, publishingYear);
+        return String.format("| %-5s | %-25s | %-15s | %-6s | %-10.2f | %-15d |", id, title, collectionName, type, unitPrice, publishingYear);
     }
 }

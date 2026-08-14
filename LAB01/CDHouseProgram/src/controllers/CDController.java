@@ -44,10 +44,13 @@ public class CDController {
                     handleUpdateDeleteCD();
                     break;
                 case 5:
-                    catalog.saveToFile();
+                    handleSaveToFile();
+                    if(cdView.askUserYN().equals("n")){
+                        return;
+                    }
                     break;
                 case 6:
-                    catalog.readFromFile();
+                    handleReadFromFile();
                     break;
             }
         } while (choice >= 1 && choice <= 6);
@@ -78,7 +81,7 @@ public class CDController {
     }
     
     public void handleDisplayAllCD(){
-        cdView.displayAllCD(catalog);
+        cdView.displayAllCDSortByID(catalog);
     }
     
     public void handleUpdateDeleteCD(){
@@ -114,5 +117,21 @@ public class CDController {
                 exit = false;
             }
         }while(exit);
+    }
+    
+    public void handleSaveToFile(){
+        if(catalog.saveToFile()){
+            cdView.displayMessage("Catalog is saved succesfully!");
+        } else {
+            cdView.displayMessage("Error: Unable to Save!");
+        }
+    }
+    
+    public void handleReadFromFile(){
+        if(catalog.readFromFile()){
+            cdView.displayAllCDSortByTittle(catalog);
+        }else {
+            cdView.displayMessage("Error: Unable to load File");
+        }
     }
 }
