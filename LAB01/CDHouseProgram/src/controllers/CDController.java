@@ -71,8 +71,12 @@ public class CDController {
     }
     
     public void handleSearchCD(){
+        if(catalog.isEmpty()){
+            cdView.displayMessage("There are no CDs in the catalog!");
+            return;
+        }
         String inputTitle = cdView.getCDTitleFromUser();
-        CD searchedCD = catalog.searchByTitle(inputTitle);
+        CD searchedCD = catalog.searchByTitle(inputTitle);       
         if(searchedCD != null){
             cdView.displayCD(searchedCD);
         } else {
@@ -81,12 +85,20 @@ public class CDController {
     }
     
     public void handleDisplayAllCD(){
-        cdView.displayAllCDSortByID(catalog);
+        if(catalog.isEmpty()){
+            cdView.displayMessage("There are no CDs in the catalog!");
+        } else {
+            cdView.displayAllCDSortByID(catalog);
+        }       
     }
     
     public void handleUpdateDeleteCD(){
         int choice;
         boolean exit = true;
+        if(catalog.isEmpty()){
+            cdView.displayMessage("There are no CDs in catalog to update or delete!");
+            return;
+        }
         do {
             choice = cdView.showMenuAndGetChoice();
             switch (choice) {
@@ -128,8 +140,9 @@ public class CDController {
     }
     
     public void handleReadFromFile(){
-        if(catalog.readFromFile()){
-            cdView.displayAllCDSortByTittle(catalog);
+        Catalog loadedList = new Catalog();
+        if(loadedList.readFromFile()){
+            cdView.displayAllCDSortByTittle(loadedList);
         }else {
             cdView.displayMessage("Error: Unable to load File");
         }

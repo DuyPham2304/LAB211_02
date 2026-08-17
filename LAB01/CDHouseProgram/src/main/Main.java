@@ -29,6 +29,8 @@ public class Main {
         cdView.addItem("1. Update CD");
         cdView.addItem("2. Delete CD");
         
+        catalog.readFromFile();
+        
         CDController cdController = new CDController(catalog, cdView, menuView);
         cdController.start();
     }

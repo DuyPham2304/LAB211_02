@@ -84,7 +84,7 @@ public class Catalog extends ArrayList<CD> {
             return true;
         } catch (IOException ex) {
             return false;
-        }
+        }   
     }
 
     public boolean readFromFile() {
